@@ -1,0 +1,9 @@
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope"
+               xmlns:hi="http://ns.electronichealth.net.au/hi/xsd/common/5.0">
+  <soap:Header />
+  <soap:Body>
+    <hi:searchHPIIResponse>
+      <hi:hpii>8003611234567890</hi:hpii>
+    </hi:searchHPIIResponse>
+  </soap:Body>
+</soap:Envelope>

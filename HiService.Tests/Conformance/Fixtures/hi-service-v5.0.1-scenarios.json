@@ -1,0 +1,50 @@
+[
+  {
+    "id": "HI-V501-IHI-SEARCH-FOUND",
+    "requirement": "HI Service Conformance Documents v5.0.1 - IHI search business use case",
+    "identifierType": "IHI",
+    "operation": "SearchIHI",
+    "description": "Successful IHI search returns a single matched individual healthcare identifier.",
+    "requestFixture": "ihi-search-found.json",
+    "mockResponse": "ihi-search-found.xml",
+    "expectedOutcome": "Success",
+    "expectedIdentifier": "8003601234567890",
+    "expectedFaultCode": null
+  },
+  {
+    "id": "HI-V501-IHI-SEARCH-NOTFOUND",
+    "requirement": "HI Service Conformance Documents v5.0.1 - failed or unmatched IHI search handling",
+    "identifierType": "IHI",
+    "operation": "SearchIHI",
+    "description": "Unmatched IHI search maps SOAP fault details into a failed application result.",
+    "requestFixture": "ihi-search-not-found.json",
+    "mockResponse": "ihi-search-not-found.xml",
+    "expectedOutcome": "Failure",
+    "expectedIdentifier": null,
+    "expectedFaultCode": "hi:NoMatch"
+  },
+  {
+    "id": "HI-V501-HPIO-SEARCH-FOUND",
+    "requirement": "HI Service Conformance Documents v5.0.1 - HPI-O search business use case",
+    "identifierType": "HPIO",
+    "operation": "SearchHPIO",
+    "description": "Successful HPI-O search returns a provider organisation identifier.",
+    "requestFixture": "hpio-search-found.json",
+    "mockResponse": "hpio-search-found.xml",
+    "expectedOutcome": "Success",
+    "expectedIdentifier": "8003621234567890",
+    "expectedFaultCode": null
+  },
+  {
+    "id": "HI-V501-HPII-SEARCH-FOUND",
+    "requirement": "HI Service Conformance Documents v5.0.1 - HPI-I search business use case",
+    "identifierType": "HPII",
+    "operation": "SearchHPII",
+    "description": "Successful HPI-I search returns a provider individual identifier.",
+    "requestFixture": "hpii-search-found.json",
+    "mockResponse": "hpii-search-found.xml",
+    "expectedOutcome": "Success",
+    "expectedIdentifier": "8003611234567890",
+    "expectedFaultCode": null
+  }
+]

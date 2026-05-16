@@ -1,0 +1,8 @@
+{
+  "givenName": "Jane",
+  "familyName": "Citizen",
+  "dateOfBirth": "1980-01-01",
+  "sex": "F",
+  "medicareCardNumber": "2234567890",
+  "dvaFileNumber": null
+}

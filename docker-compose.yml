@@ -1,0 +1,30 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__HiService: Host=postgres;Port=5432;Database=hiservice;Username=hiservice;Password=hiservice
+      Authentication__Jwt__Authority: https://login.microsoftonline.com/common/v2.0
+      Authentication__Jwt__Audience: api://hi-service-dev
+      Authentication__Jwt__AllowHttpMetadata: "true"
+      HIService__BaseUrl: https://hi-service-endpoint.example.gov.au/soap
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: hiservice
+      POSTGRES_USER: hiservice
+      POSTGRES_PASSWORD: hiservice
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:

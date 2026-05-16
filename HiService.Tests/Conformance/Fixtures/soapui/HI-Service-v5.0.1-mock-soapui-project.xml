@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="hi-service-v5.0.1-conformance-mock"
+                    name="HI Service v5.0.1 Conformance Mock"
+                    soapui-version="5.7.2"
+                    xmlns:con="http://eviware.com/soapui/config">
+  <con:settings />
+  <con:interface xsi:type="con:WsdlInterface"
+                 id="hi-service-v5.0.1-interface"
+                 wsaVersion="NONE"
+                 name="HIService-v5.0.1"
+                 type="wsdl"
+                 bindingName="{http://ns.electronichealth.net.au/hi/svc/5.0}HIServiceSoap12"
+                 soapVersion="1_2"
+                 anonymous="optional"
+                 definition="HIService-v5.0.1.wsdl"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <con:operation id="search-ihi" isOneWay="false" action="urn:hi:ihi:search" name="SearchIHI" bindingOperationName="SearchIHI" type="Request-Response">
+      <con:call id="sample-ihi-found" name="HI-V501-IHI-SEARCH-FOUND" />
+    </con:operation>
+    <con:operation id="search-hpio" isOneWay="false" action="urn:hi:hpio:search" name="SearchHPIO" bindingOperationName="SearchHPIO" type="Request-Response" />
+    <con:operation id="search-hpii" isOneWay="false" action="urn:hi:hpii:search" name="SearchHPII" bindingOperationName="SearchHPII" type="Request-Response" />
+  </con:interface>
+  <con:mockService id="hi-service-v5.0.1-mock-service" port="8089" path="/hi-service" host="localhost" name="HI Service v5.0.1 Mock">
+    <con:mockOperation name="SearchIHI" interface="HIService-v5.0.1" operation="SearchIHI">
+      <con:dispatchStyle>SEQUENCE</con:dispatchStyle>
+      <con:response name="HI-V501-IHI-SEARCH-FOUND" httpResponseStatus="200" mediaType="application/soap+xml">
+        <con:settings />
+        <con:responseContent><![CDATA[
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:hi="http://ns.electronichealth.net.au/hi/xsd/common/5.0">
+  <soap:Header />
+  <soap:Body>
+    <hi:searchIHIResponse>
+      <hi:ihi>8003601234567890</hi:ihi>
+    </hi:searchIHIResponse>
+  </soap:Body>
+</soap:Envelope>
+        ]]></con:responseContent>
+      </con:response>
+      <con:response name="HI-V501-IHI-SEARCH-NOTFOUND" httpResponseStatus="200" mediaType="application/soap+xml">
+        <con:settings />
+        <con:responseContent><![CDATA[
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:hi="http://ns.electronichealth.net.au/hi/xsd/common/5.0">
+  <soap:Header />
+  <soap:Body>
+    <soap:Fault>
+      <soap:Code><soap:Value>hi:NoMatch</soap:Value></soap:Code>
+      <soap:Reason><soap:Text xml:lang="en">No matching IHI record was found for the supplied demographics.</soap:Text></soap:Reason>
+    </soap:Fault>
+  </soap:Body>
+</soap:Envelope>
+        ]]></con:responseContent>
+      </con:response>
+    </con:mockOperation>
+    <con:mockOperation name="SearchHPIO" interface="HIService-v5.0.1" operation="SearchHPIO">
+      <con:dispatchStyle>SEQUENCE</con:dispatchStyle>
+      <con:response name="HI-V501-HPIO-SEARCH-FOUND" httpResponseStatus="200" mediaType="application/soap+xml">
+        <con:settings />
+        <con:responseContent><![CDATA[
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:hi="http://ns.electronichealth.net.au/hi/xsd/common/5.0">
+  <soap:Header />
+  <soap:Body>
+    <hi:searchHPIOResponse>
+      <hi:hpio>8003621234567890</hi:hpio>
+    </hi:searchHPIOResponse>
+  </soap:Body>
+</soap:Envelope>
+        ]]></con:responseContent>
+      </con:response>
+    </con:mockOperation>
+    <con:mockOperation name="SearchHPII" interface="HIService-v5.0.1" operation="SearchHPII">
+      <con:dispatchStyle>SEQUENCE</con:dispatchStyle>
+      <con:response name="HI-V501-HPII-SEARCH-FOUND" httpResponseStatus="200" mediaType="application/soap+xml">
+        <con:settings />
+        <con:responseContent><![CDATA[
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:hi="http://ns.electronichealth.net.au/hi/xsd/common/5.0">
+  <soap:Header />
+  <soap:Body>
+    <hi:searchHPIIResponse>
+      <hi:hpii>8003611234567890</hi:hpii>
+    </hi:searchHPIIResponse>
+  </soap:Body>
+</soap:Envelope>
+        ]]></con:responseContent>
+      </con:response>
+    </con:mockOperation>
+  </con:mockService>
+</con:soapui-project>

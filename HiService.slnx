@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="HiService.Api/HiService.Api.csproj" />
+  <Project Path="HiService.Application/HiService.Application.csproj" />
+  <Project Path="HiService.Audit/HiService.Audit.csproj" />
+  <Project Path="HiService.Contracts/HiService.Contracts.csproj" />
+  <Project Path="HiService.Domain/HiService.Domain.csproj" />
+  <Project Path="HiService.Infrastructure/HiService.Infrastructure.csproj" />
+  <Project Path="HiService.Integration.HIService/HiService.Integration.HIService.csproj" />
+  <Project Path="HiService.Security/HiService.Security.csproj" />
+  <Project Path="HiService.Tests/HiService.Tests.csproj" />
+</Solution>

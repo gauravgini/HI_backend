@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: hiservice
+          POSTGRES_USER: hiservice
+          POSTGRES_PASSWORD: hiservice
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hiservice -d hiservice"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore HiService.slnx
+
+      - name: Build
+        run: dotnet build HiService.slnx --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test HiService.slnx --configuration Release --no-build --collect:"XPlat Code Coverage"

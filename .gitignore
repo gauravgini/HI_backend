@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+.vscode/
+TestResults/
+*.user
+*.suo
+*.rsuser
+*.nupkg
+*.snupkg
+*.log
+*.pfx
+*.p12
+*.key
+*.pem
+appsettings.Local.json
+docker-compose.override.yml

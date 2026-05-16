@@ -1,0 +1,15 @@
+@HiService.Api_HostAddress = http://localhost:5056
+
+POST {{HiService.Api_HostAddress}}/api/identifiers/ihi/search
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "givenName": "Jane",
+  "familyName": "Citizen",
+  "dateOfBirth": "1980-01-01",
+  "sex": "F"
+}
+
+###
